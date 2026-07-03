@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(222 47% 11%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 47% 11%);
+  --color-primary: hsl(240 88% 66%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(215 16% 47%);
+  --color-accent: hsl(220 14% 96%);
+  --color-accent-foreground: hsl(222 47% 11%);
+  --color-destructive: hsl(348 100% 65%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(216 12% 84%);
+  --color-input: hsl(216 12% 84%);
+  --color-ring: hsl(240 88% 66%);
+  --color-sidebar: hsl(225 40% 11%);
+  --color-sidebar-foreground: hsl(0 0% 100%);
+  --color-sidebar-accent: hsl(225 40% 11%);
+  --color-sidebar-accent-foreground: hsl(0 0% 100%);
+  --color-sidebar-border: hsl(0 0% 100% / 0.08);
+  --color-sidebar-ring: hsl(240 88% 66%);
+  --color-chart-1: hsl(240 88% 66%);
+  --color-chart-2: hsl(156 80% 43%);
+  --color-chart-3: hsl(30 100% 63%);
+  --color-chart-4: hsl(348 100% 65%);
+  --color-chart-5: hsl(197 100% 57%);
+  --radius: 1.125rem;
+
+  --animate-in: fadeIn 0.2s ease-out;
+  --animate-out: fadeOut 0.2s ease-in;
+  --animate-slide-in-from-top: slideInFromTop 0.3s ease-out;
+  --animate-slide-in-from-bottom: slideInFromBottom 0.3s ease-out;
+  --animate-zoom-in: zoomIn 0.2s ease-out;
+  --animate-zoom-out: zoomIn 0.2s ease-in;
+}
+
+.dark {
+  --color-background: hsl(220 37% 7%);
+  --color-foreground: hsl(0 0% 100%);
+  --color-card: hsl(223 36% 13%);
+  --color-card-foreground: hsl(0 0% 100%);
+  --color-popover: hsl(223 36% 13%);
+  --color-popover-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(225 40% 11%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  --color-muted: hsl(225 40% 11%);
+  --color-muted-foreground: hsl(217 20% 65%);
+  --color-accent: hsl(225 40% 11%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-border: hsl(0 0% 100% / 0.08);
+  --color-input: hsl(0 0% 100% / 0.08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromBottom {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zoomOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(91, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(91, 92, 246, 0.5); }
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: hsl(240 88% 66% / 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(0 0% 100% / 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(0 0% 100% / 0.2);
+}
+
+.DialogOverlay {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.DialogContent {
+  animation: zoomIn 0.2s ease-out;
+}
